@@ -249,9 +249,9 @@ module EInvoiceAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :total_tax_in_tax_currency
 
-      # VATEX code list for VAT exemption reasons
-      #
-      # Agency: CEF Identifier: vatex
+      # VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+      # reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+      # allowed for S, Z, L and M
       sig do
         returns(T.nilable(EInvoiceAPI::DocumentResponse::Vatex::TaggedSymbol))
       end
@@ -483,9 +483,9 @@ module EInvoiceAPI
         # The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
         # not add to invoice_total. Requires tax_currency. Rounded to maximum 2 decimals
         total_tax_in_tax_currency: nil,
-        # VATEX code list for VAT exemption reasons
-        #
-        # Agency: CEF Identifier: vatex
+        # VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+        # reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+        # allowed for S, Z, L and M
         vatex: nil,
         # VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
         # required for tax_code E, AE, K, G and O, and not allowed for S, Z, L and M
@@ -613,7 +613,7 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :reason
 
-        # Allowance reason codes for invoice discounts and charges
+        # The code for the allowance reason.
         sig do
           returns(
             T.nilable(
@@ -673,7 +673,7 @@ module EInvoiceAPI
           multiplier_factor: nil,
           # The reason for the allowance
           reason: nil,
-          # Allowance reason codes for invoice discounts and charges
+          # The code for the allowance reason.
           reason_code: nil,
           # The VAT category code that applies to the allowance
           tax_code: nil,
@@ -923,7 +923,7 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :reason
 
-        # Charge reason codes for invoice charges and fees
+        # The code for the charge reason.
         sig do
           returns(
             T.nilable(
@@ -933,9 +933,7 @@ module EInvoiceAPI
         end
         attr_accessor :reason_code
 
-        # Duty or tax or fee category codes (Subset of UNCL5305)
-        #
-        # Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+        # The VAT category code that applies to the charge
         sig do
           returns(
             T.nilable(
@@ -977,11 +975,9 @@ module EInvoiceAPI
           multiplier_factor: nil,
           # The reason for the charge
           reason: nil,
-          # Charge reason codes for invoice charges and fees
+          # The code for the charge reason.
           reason_code: nil,
-          # Duty or tax or fee category codes (Subset of UNCL5305)
-          #
-          # Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+          # The VAT category code that applies to the charge
           tax_code: nil,
           # The VAT rate, represented as percentage that applies to the charge
           tax_rate: nil
@@ -2077,7 +2073,7 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :tax_rate
 
-        # Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        # The unit of measure of the line item.
         sig { returns(T.nilable(EInvoiceAPI::UnitOfMeasureCode::TaggedSymbol)) }
         attr_accessor :unit
 
@@ -2148,7 +2144,7 @@ module EInvoiceAPI
           tax: nil,
           # The VAT rate of the line item expressed as percentage with 2 decimals
           tax_rate: nil,
-          # Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+          # The unit of measure of the line item.
           unit: nil,
           # The item net price (BT-146). The price of an item, exclusive of VAT, after
           # subtracting item price discount. Must be rounded to maximum 4 decimals

@@ -37,6 +37,8 @@ module EInvoiceAPI
         def delete(attachment_id, document_id:, request_options: {})
         end
 
+        # @deprecated
+        #
         # Add one or more attachments to an invoice. Be careful: the attachments ARE NOT
         # ADDED to the UBL! They are only stored in our database and can be downloaded
         # later. To add attachments to the UBL, you need to add the attachment(s) via POST

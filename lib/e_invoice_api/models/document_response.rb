@@ -327,9 +327,9 @@ module EInvoiceAPI
       optional :total_tax_in_tax_currency, String, nil?: true
 
       # @!attribute vatex
-      #   VATEX code list for VAT exemption reasons
-      #
-      #   Agency: CEF Identifier: vatex
+      #   VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+      #   reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+      #   allowed for S, Z, L and M
       #
       #   @return [Symbol, EInvoiceAPI::Models::DocumentResponse::Vatex, nil]
       optional :vatex, enum: -> { EInvoiceAPI::DocumentResponse::Vatex }, nil?: true
@@ -492,7 +492,7 @@ module EInvoiceAPI
       #
       #   @param total_tax_in_tax_currency [String, nil] The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
       #
-      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentResponse::Vatex, nil] VATEX code list for VAT exemption reasons
+      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentResponse::Vatex, nil] VAT exemption reason code (BT-121), from the VATEX code list. An exemption
       #
       #   @param vatex_note [String, nil] VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
       #
@@ -539,7 +539,7 @@ module EInvoiceAPI
         optional :reason, String, nil?: true
 
         # @!attribute reason_code
-        #   Allowance reason codes for invoice discounts and charges
+        #   The code for the allowance reason.
         #
         #   @return [Symbol, EInvoiceAPI::Models::DocumentResponse::Allowance::ReasonCode, nil]
         optional :reason_code, enum: -> { EInvoiceAPI::DocumentResponse::Allowance::ReasonCode }, nil?: true
@@ -569,7 +569,7 @@ module EInvoiceAPI
         #
         #   @param reason [String, nil] The reason for the allowance
         #
-        #   @param reason_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Allowance::ReasonCode, nil] Allowance reason codes for invoice discounts and charges
+        #   @param reason_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Allowance::ReasonCode, nil] The code for the allowance reason.
         #
         #   @param tax_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Allowance::TaxCode] The VAT category code that applies to the allowance
         #
@@ -655,15 +655,13 @@ module EInvoiceAPI
         optional :reason, String, nil?: true
 
         # @!attribute reason_code
-        #   Charge reason codes for invoice charges and fees
+        #   The code for the charge reason.
         #
         #   @return [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::ReasonCode, nil]
         optional :reason_code, enum: -> { EInvoiceAPI::DocumentResponse::Charge::ReasonCode }, nil?: true
 
         # @!attribute tax_code
-        #   Duty or tax or fee category codes (Subset of UNCL5305)
-        #
-        #   Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+        #   The VAT category code that applies to the charge
         #
         #   @return [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::TaxCode, nil]
         optional :tax_code, enum: -> { EInvoiceAPI::DocumentResponse::Charge::TaxCode }, nil?: true
@@ -686,9 +684,9 @@ module EInvoiceAPI
         #
         #   @param reason [String, nil] The reason for the charge
         #
-        #   @param reason_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::ReasonCode, nil] Charge reason codes for invoice charges and fees
+        #   @param reason_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::ReasonCode, nil] The code for the charge reason.
         #
-        #   @param tax_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::TaxCode, nil] Duty or tax or fee category codes (Subset of UNCL5305)
+        #   @param tax_code [Symbol, EInvoiceAPI::Models::DocumentResponse::Charge::TaxCode, nil] The VAT category code that applies to the charge
         #
         #   @param tax_rate [String, nil] The VAT rate, represented as percentage that applies to the charge
 
@@ -997,7 +995,7 @@ module EInvoiceAPI
         optional :tax_rate, String, nil?: true
 
         # @!attribute unit
-        #   Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        #   The unit of measure of the line item.
         #
         #   @return [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil]
         optional :unit, enum: -> { EInvoiceAPI::UnitOfMeasureCode }, nil?: true
@@ -1037,7 +1035,7 @@ module EInvoiceAPI
         #
         #   @param tax_rate [String, nil] The VAT rate of the line item expressed as percentage with 2 decimals
         #
-        #   @param unit [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil] Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        #   @param unit [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil] The unit of measure of the line item.
         #
         #   @param unit_price [String, nil] The item net price (BT-146). The price of an item, exclusive of VAT, after subtr
 

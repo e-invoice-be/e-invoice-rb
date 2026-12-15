@@ -287,9 +287,9 @@ module EInvoiceAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :ubl_document
 
-      # VATEX code list for VAT exemption reasons
-      #
-      # Agency: CEF Identifier: vatex
+      # VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+      # reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+      # allowed for S, Z, L and M
       sig do
         returns(
           T.nilable(
@@ -534,9 +534,9 @@ module EInvoiceAPI
         total_tax_in_tax_currency: nil,
         # The UBL document as an XML string
         ubl_document: nil,
-        # VATEX code list for VAT exemption reasons
-        #
-        # Agency: CEF Identifier: vatex
+        # VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+        # reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+        # allowed for S, Z, L and M
         vatex: nil,
         # VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
         # required for tax_code E, AE, K, G and O, and not allowed for S, Z, L and M
@@ -729,7 +729,7 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :tax_rate
 
-        # Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        # The unit of measure of the line item.
         sig { returns(T.nilable(EInvoiceAPI::UnitOfMeasureCode::TaggedSymbol)) }
         attr_accessor :unit
 
@@ -800,7 +800,7 @@ module EInvoiceAPI
           tax: nil,
           # The VAT rate of the line item expressed as percentage with 2 decimals
           tax_rate: nil,
-          # Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+          # The unit of measure of the line item.
           unit: nil,
           # The item net price (BT-146). The price of an item, exclusive of VAT, after
           # subtracting item price discount. Must be rounded to maximum 4 decimals

@@ -423,7 +423,7 @@ module EInvoiceAPI
               required :transport_profile, String, api_name: :transportProfile
 
               # @!attribute certificate
-              #   Certificate information for a Peppol endpoint.
+              #   Certificate information for this endpoint
               #
               #   @return [EInvoiceAPI::Models::Certificate, nil]
               optional :certificate, -> { EInvoiceAPI::Certificate }, nil?: true
@@ -465,7 +465,7 @@ module EInvoiceAPI
               #
               #   @param transport_profile [String] Transport profile used by this endpoint
               #
-              #   @param certificate [EInvoiceAPI::Models::Certificate, nil] Certificate information for a Peppol endpoint.
+              #   @param certificate [EInvoiceAPI::Models::Certificate, nil] Certificate information for this endpoint
               #
               #   @param service_activation_date [String, nil] ISO 8601 date when the service was activated
               #

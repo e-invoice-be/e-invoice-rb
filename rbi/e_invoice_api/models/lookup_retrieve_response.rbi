@@ -745,7 +745,7 @@ module EInvoiceAPI
               sig { returns(String) }
               attr_accessor :transport_profile
 
-              # Certificate information for a Peppol endpoint.
+              # Certificate information for this endpoint
               sig { returns(T.nilable(EInvoiceAPI::Certificate)) }
               attr_reader :certificate
 
@@ -794,7 +794,7 @@ module EInvoiceAPI
                 address:,
                 # Transport profile used by this endpoint
                 transport_profile:,
-                # Certificate information for a Peppol endpoint.
+                # Certificate information for this endpoint
                 certificate: nil,
                 # ISO 8601 date when the service was activated
                 service_activation_date: nil,

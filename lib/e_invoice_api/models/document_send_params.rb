@@ -40,7 +40,7 @@ module EInvoiceAPI
 
       # @!method initialize(document_id:, email: nil, receiver_peppol_id: nil, receiver_peppol_scheme: nil, sender_peppol_id: nil, sender_peppol_scheme: nil, request_options: {})
       #   @param document_id [String]
-      #   @param email [String, nil]
+      #   @param email [String, nil] (Deprecated)
       #   @param receiver_peppol_id [String, nil]
       #   @param receiver_peppol_scheme [String, nil]
       #   @param sender_peppol_id [String, nil]

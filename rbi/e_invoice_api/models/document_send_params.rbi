@@ -14,6 +14,7 @@ module EInvoiceAPI
       sig { returns(String) }
       attr_accessor :document_id
 
+      # @deprecated
       sig { returns(T.nilable(String)) }
       attr_accessor :email
 
@@ -42,6 +43,7 @@ module EInvoiceAPI
       end
       def self.new(
         document_id:,
+        # (Deprecated)
         email: nil,
         receiver_peppol_id: nil,
         receiver_peppol_scheme: nil,

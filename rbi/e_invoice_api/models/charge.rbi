@@ -26,13 +26,11 @@ module EInvoiceAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :reason
 
-      # Charge reason codes for invoice charges and fees
+      # The code for the charge reason.
       sig { returns(T.nilable(EInvoiceAPI::Charge::ReasonCode::TaggedSymbol)) }
       attr_accessor :reason_code
 
-      # Duty or tax or fee category codes (Subset of UNCL5305)
-      #
-      # Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+      # The VAT category code that applies to the charge
       sig { returns(T.nilable(EInvoiceAPI::Charge::TaxCode::TaggedSymbol)) }
       attr_accessor :tax_code
 
@@ -63,11 +61,9 @@ module EInvoiceAPI
         multiplier_factor: nil,
         # The reason for the charge
         reason: nil,
-        # Charge reason codes for invoice charges and fees
+        # The code for the charge reason.
         reason_code: nil,
-        # Duty or tax or fee category codes (Subset of UNCL5305)
-        #
-        # Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+        # The VAT category code that applies to the charge
         tax_code: nil,
         # The VAT rate, represented as percentage that applies to the charge
         tax_rate: nil
