@@ -337,9 +337,9 @@ module EInvoiceAPI
       optional :ubl_document, String, nil?: true
 
       # @!attribute vatex
-      #   VATEX code list for VAT exemption reasons
-      #
-      #   Agency: CEF Identifier: vatex
+      #   VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+      #   reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+      #   allowed for S, Z, L and M
       #
       #   @return [Symbol, EInvoiceAPI::Models::DocumentCreateFromPdfResponse::Vatex, nil]
       optional :vatex, enum: -> { EInvoiceAPI::Models::DocumentCreateFromPdfResponse::Vatex }, nil?: true
@@ -506,7 +506,7 @@ module EInvoiceAPI
       #
       #   @param ubl_document [String, nil] The UBL document as an XML string
       #
-      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreateFromPdfResponse::Vatex, nil] VATEX code list for VAT exemption reasons
+      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreateFromPdfResponse::Vatex, nil] VAT exemption reason code (BT-121), from the VATEX code list. An exemption
       #
       #   @param vatex_note [String, nil] VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
       #
@@ -614,7 +614,7 @@ module EInvoiceAPI
         optional :tax_rate, String, nil?: true
 
         # @!attribute unit
-        #   Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        #   The unit of measure of the line item.
         #
         #   @return [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil]
         optional :unit, enum: -> { EInvoiceAPI::UnitOfMeasureCode }, nil?: true
@@ -654,7 +654,7 @@ module EInvoiceAPI
         #
         #   @param tax_rate [String, nil] The VAT rate of the line item expressed as percentage with 2 decimals
         #
-        #   @param unit [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil] Unit of Measure Codes from UNECERec20 used in Peppol BIS Billing 3.0.
+        #   @param unit [Symbol, EInvoiceAPI::Models::UnitOfMeasureCode, nil] The unit of measure of the line item.
         #
         #   @param unit_price [String, nil] The item net price (BT-146). The price of an item, exclusive of VAT, after subtr
 

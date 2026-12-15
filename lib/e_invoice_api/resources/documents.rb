@@ -116,7 +116,7 @@ module EInvoiceAPI
       #
       #   @param total_tax_in_tax_currency [Float, String, nil] Body param: The total VAT amount in the VAT accounting currency tax_currency (BT
       #
-      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreate::Vatex, nil] Body param: VATEX code list for VAT exemption reasons
+      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreate::Vatex, nil] Body param: VAT exemption reason code (BT-121), from the VATEX code list. An
       #
       #   @param vatex_note [String, nil] Body param: VAT exemption reason text (BT-120). An exemption reason (vatex or va
       #
@@ -235,7 +235,7 @@ module EInvoiceAPI
       # @overload send_(document_id, email: nil, receiver_peppol_id: nil, receiver_peppol_scheme: nil, sender_peppol_id: nil, sender_peppol_scheme: nil, request_options: {})
       #
       #   @param document_id [String]
-      #   @param email [String, nil]
+      #   @param email [String, nil] (Deprecated)
       #   @param receiver_peppol_id [String, nil]
       #   @param receiver_peppol_scheme [String, nil]
       #   @param sender_peppol_id [String, nil]

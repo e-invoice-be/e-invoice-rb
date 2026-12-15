@@ -31,7 +31,7 @@ module EInvoiceAPI
       optional :reason, String, nil?: true
 
       # @!attribute reason_code
-      #   Allowance reason codes for invoice discounts and charges
+      #   The code for the allowance reason.
       #
       #   @return [Symbol, EInvoiceAPI::Models::Allowance::ReasonCode, nil]
       optional :reason_code, enum: -> { EInvoiceAPI::Allowance::ReasonCode }, nil?: true
@@ -63,7 +63,7 @@ module EInvoiceAPI
       #
       #   @param reason [String, nil] The reason for the allowance
       #
-      #   @param reason_code [Symbol, EInvoiceAPI::Models::Allowance::ReasonCode, nil] Allowance reason codes for invoice discounts and charges
+      #   @param reason_code [Symbol, EInvoiceAPI::Models::Allowance::ReasonCode, nil] The code for the allowance reason.
       #
       #   @param tax_code [Symbol, EInvoiceAPI::Models::Allowance::TaxCode] The VAT category code that applies to the allowance
       #

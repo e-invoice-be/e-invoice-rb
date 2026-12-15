@@ -216,9 +216,9 @@ module EInvoiceAPI
         # (BT-111). Does not add to invoice_total. Requires tax_currency. Rounded to
         # maximum 2 decimals
         total_tax_in_tax_currency: nil,
-        # Body param: VATEX code list for VAT exemption reasons
-        #
-        # Agency: CEF Identifier: vatex
+        # Body param: VAT exemption reason code (BT-121), from the VATEX code list. An
+        # exemption reason (vatex or vatex_note) is required for tax_code E, AE, K, G and
+        # O, and not allowed for S, Z, L and M
         vatex: nil,
         # Body param: VAT exemption reason text (BT-120). An exemption reason (vatex or
         # vatex_note) is required for tax_code E, AE, K, G and O, and not allowed for S,
@@ -311,6 +311,7 @@ module EInvoiceAPI
       end
       def send_(
         document_id,
+        # (Deprecated)
         email: nil,
         receiver_peppol_id: nil,
         receiver_peppol_scheme: nil,

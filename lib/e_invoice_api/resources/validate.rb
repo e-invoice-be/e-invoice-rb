@@ -110,7 +110,7 @@ module EInvoiceAPI
       #
       #   @param total_tax_in_tax_currency [Float, String, nil] The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
       #
-      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreate::Vatex, nil] VATEX code list for VAT exemption reasons
+      #   @param vatex [Symbol, EInvoiceAPI::Models::DocumentCreate::Vatex, nil] VAT exemption reason code (BT-121), from the VATEX code list. An exemption
       #
       #   @param vatex_note [String, nil] VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
       #

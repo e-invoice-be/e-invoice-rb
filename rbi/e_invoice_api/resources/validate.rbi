@@ -197,9 +197,9 @@ module EInvoiceAPI
         # The total VAT amount in the VAT accounting currency tax_currency (BT-111). Does
         # not add to invoice_total. Requires tax_currency. Rounded to maximum 2 decimals
         total_tax_in_tax_currency: nil,
-        # VATEX code list for VAT exemption reasons
-        #
-        # Agency: CEF Identifier: vatex
+        # VAT exemption reason code (BT-121), from the VATEX code list. An exemption
+        # reason (vatex or vatex_note) is required for tax_code E, AE, K, G and O, and not
+        # allowed for S, Z, L and M
         vatex: nil,
         # VAT exemption reason text (BT-120). An exemption reason (vatex or vatex_note) is
         # required for tax_code E, AE, K, G and O, and not allowed for S, Z, L and M

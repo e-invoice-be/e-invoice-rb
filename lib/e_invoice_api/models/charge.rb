@@ -30,15 +30,13 @@ module EInvoiceAPI
       optional :reason, String, nil?: true
 
       # @!attribute reason_code
-      #   Charge reason codes for invoice charges and fees
+      #   The code for the charge reason.
       #
       #   @return [Symbol, EInvoiceAPI::Models::Charge::ReasonCode, nil]
       optional :reason_code, enum: -> { EInvoiceAPI::Charge::ReasonCode }, nil?: true
 
       # @!attribute tax_code
-      #   Duty or tax or fee category codes (Subset of UNCL5305)
-      #
-      #   Agency: UN/CEFACT Version: D.16B Subset: OpenPEPPOL
+      #   The VAT category code that applies to the charge
       #
       #   @return [Symbol, EInvoiceAPI::Models::Charge::TaxCode, nil]
       optional :tax_code, enum: -> { EInvoiceAPI::Charge::TaxCode }, nil?: true
@@ -63,9 +61,9 @@ module EInvoiceAPI
       #
       #   @param reason [String, nil] The reason for the charge
       #
-      #   @param reason_code [Symbol, EInvoiceAPI::Models::Charge::ReasonCode, nil] Charge reason codes for invoice charges and fees
+      #   @param reason_code [Symbol, EInvoiceAPI::Models::Charge::ReasonCode, nil] The code for the charge reason.
       #
-      #   @param tax_code [Symbol, EInvoiceAPI::Models::Charge::TaxCode, nil] Duty or tax or fee category codes (Subset of UNCL5305)
+      #   @param tax_code [Symbol, EInvoiceAPI::Models::Charge::TaxCode, nil] The VAT category code that applies to the charge
       #
       #   @param tax_rate [String, nil] The VAT rate, represented as percentage that applies to the charge
 

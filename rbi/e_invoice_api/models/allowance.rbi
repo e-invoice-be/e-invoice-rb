@@ -27,7 +27,7 @@ module EInvoiceAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :reason
 
-      # Allowance reason codes for invoice discounts and charges
+      # The code for the allowance reason.
       sig do
         returns(T.nilable(EInvoiceAPI::Allowance::ReasonCode::TaggedSymbol))
       end
@@ -69,7 +69,7 @@ module EInvoiceAPI
         multiplier_factor: nil,
         # The reason for the allowance
         reason: nil,
-        # Allowance reason codes for invoice discounts and charges
+        # The code for the allowance reason.
         reason_code: nil,
         # The VAT category code that applies to the allowance
         tax_code: nil,
