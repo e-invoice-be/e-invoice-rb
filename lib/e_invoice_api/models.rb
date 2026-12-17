@@ -89,6 +89,8 @@ module EInvoiceAPI
 
   InboxListParams = EInvoiceAPI::Models::InboxListParams
 
+  LookupErrorCode = EInvoiceAPI::Models::LookupErrorCode
+
   LookupRetrieveParams = EInvoiceAPI::Models::LookupRetrieveParams
 
   LookupRetrieveParticipantsParams = EInvoiceAPI::Models::LookupRetrieveParticipantsParams

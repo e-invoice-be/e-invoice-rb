@@ -21,7 +21,13 @@ module EInvoiceAPI
       #   @return [String, nil]
       optional :error, String, nil?: true
 
-      # @!method initialize(status:, details: nil, error: nil)
+      # @!attribute error_code
+      #   Stable code of the failure, set whenever `error` is set
+      #
+      #   @return [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil]
+      optional :error_code, enum: -> { EInvoiceAPI::LookupErrorCode }, api_name: :errorCode, nil?: true
+
+      # @!method initialize(status:, details: nil, error: nil, error_code: nil)
       #   Certificate information for a Peppol endpoint.
       #
       #   @param status [String] Status of the certificate validation: 'success', 'error', or 'pending'
@@ -29,6 +35,8 @@ module EInvoiceAPI
       #   @param details [Hash{Symbol=>Object}, nil] Details about the certificate including subject, issuer, validity dates, etc.
       #
       #   @param error [String, nil] Error message if certificate validation failed
+      #
+      #   @param error_code [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil] Stable code of the failure, set whenever `error` is set
     end
   end
 end
