@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.36.0 (2026-12-17)
+
+Full Changelog: [v0.35.1...v0.36.0](https://github.com/e-invoice-be/e-invoice-rb/compare/v0.35.1...v0.36.0)
+
+### Features
+
+* **api:** sync SDK with live OpenAPI spec: new `LookupErrorCode` enum and an `error_code` field next to `error` on the Peppol lookup models (`Certificate` and `LookupRetrieveResponse`'s `BusinessCard`, `DNSInfo`, `ServiceMetadata` and `ServiceMetadata::Endpoint`). Read it with `error_code`; the raw key `[:errorCode]` now returns `nil` ([#103](https://github.com/e-invoice-be/e-invoice-rb/issues/103)) ([b45242a](https://github.com/e-invoice-be/e-invoice-rb/commit/b45242ab47d1f42caa6e7b68a81cf1663f82387b))
+
 ## 0.35.1 (2026-11-24)
 
 Full Changelog: [v0.35.0...v0.35.1](https://github.com/e-invoice-be/e-invoice-rb/compare/v0.35.0...v0.35.1)
