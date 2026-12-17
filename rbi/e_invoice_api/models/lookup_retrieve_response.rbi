@@ -174,6 +174,10 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :error
 
+        # Stable code of the failure, set whenever `error` is set
+        sig { returns(T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)) }
+        attr_accessor :error_code
+
         # Business card information for the Peppol participant
         sig do
           params(
@@ -183,7 +187,8 @@ module EInvoiceAPI
               ],
             query_time_ms: Float,
             status: String,
-            error: T.nilable(String)
+            error: T.nilable(String),
+            error_code: T.nilable(EInvoiceAPI::LookupErrorCode::OrSymbol)
           ).returns(T.attached_class)
         end
         def self.new(
@@ -194,7 +199,9 @@ module EInvoiceAPI
           # Status of the business card lookup: 'success', 'error', or 'pending'
           status:,
           # Error message if business card lookup failed
-          error: nil
+          error: nil,
+          # Stable code of the failure, set whenever `error` is set
+          error_code: nil
         )
         end
 
@@ -207,7 +214,8 @@ module EInvoiceAPI
                 ],
               query_time_ms: Float,
               status: String,
-              error: T.nilable(String)
+              error: T.nilable(String),
+              error_code: T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)
             }
           )
         end
@@ -306,6 +314,10 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :error
 
+        # Stable code of the failure, set whenever `error` is set
+        sig { returns(T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)) }
+        attr_accessor :error_code
+
         # DNS lookup method used: 'naptr' (new spec) or 'busdox' (legacy)
         sig { returns(T.nilable(String)) }
         attr_accessor :lookup_method
@@ -324,6 +336,7 @@ module EInvoiceAPI
             sml_hostname: String,
             status: String,
             error: T.nilable(String),
+            error_code: T.nilable(EInvoiceAPI::LookupErrorCode::OrSymbol),
             lookup_method: T.nilable(String),
             smp_hostname: T.nilable(String)
           ).returns(T.attached_class)
@@ -337,6 +350,8 @@ module EInvoiceAPI
           status:,
           # Error message if the DNS lookup failed
           error: nil,
+          # Stable code of the failure, set whenever `error` is set
+          error_code: nil,
           # DNS lookup method used: 'naptr' (new spec) or 'busdox' (legacy)
           lookup_method: nil,
           # Hostname of the SMP (Service Metadata Publisher) discovered via DNS
@@ -354,6 +369,7 @@ module EInvoiceAPI
               sml_hostname: String,
               status: String,
               error: T.nilable(String),
+              error_code: T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol),
               lookup_method: T.nilable(String),
               smp_hostname: T.nilable(String)
             }
@@ -488,6 +504,10 @@ module EInvoiceAPI
         sig { returns(T.nilable(String)) }
         attr_accessor :error
 
+        # Stable code of the failure, set whenever `error` is set
+        sig { returns(T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)) }
+        attr_accessor :error_code
+
         # Service metadata information for the Peppol participant
         sig do
           params(
@@ -497,7 +517,8 @@ module EInvoiceAPI
               ],
             query_time_ms: Float,
             status: String,
-            error: T.nilable(String)
+            error: T.nilable(String),
+            error_code: T.nilable(EInvoiceAPI::LookupErrorCode::OrSymbol)
           ).returns(T.attached_class)
         end
         def self.new(
@@ -508,7 +529,9 @@ module EInvoiceAPI
           # Status of the service metadata lookup: 'success', 'error', or 'pending'
           status:,
           # Error message if service metadata lookup failed
-          error: nil
+          error: nil,
+          # Stable code of the failure, set whenever `error` is set
+          error_code: nil
         )
         end
 
@@ -521,7 +544,8 @@ module EInvoiceAPI
                 ],
               query_time_ms: Float,
               status: String,
-              error: T.nilable(String)
+              error: T.nilable(String),
+              error_code: T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)
             }
           )
         end
@@ -559,6 +583,10 @@ module EInvoiceAPI
           sig { returns(T.nilable(String)) }
           attr_accessor :error
 
+          # Stable code of the failure, set whenever `error` is set
+          sig { returns(T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)) }
+          attr_accessor :error_code
+
           # List of processes supported by this endpoint
           sig do
             returns(
@@ -581,6 +609,7 @@ module EInvoiceAPI
               status: String,
               url: String,
               error: T.nilable(String),
+              error_code: T.nilable(EInvoiceAPI::LookupErrorCode::OrSymbol),
               processes:
                 T.nilable(
                   T::Array[
@@ -598,6 +627,8 @@ module EInvoiceAPI
             url:,
             # Error message if endpoint lookup failed
             error: nil,
+            # Stable code of the failure, set whenever `error` is set
+            error_code: nil,
             # List of processes supported by this endpoint
             processes: nil
           )
@@ -613,6 +644,8 @@ module EInvoiceAPI
                 status: String,
                 url: String,
                 error: T.nilable(String),
+                error_code:
+                  T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol),
                 processes:
                   T.nilable(
                     T::Array[

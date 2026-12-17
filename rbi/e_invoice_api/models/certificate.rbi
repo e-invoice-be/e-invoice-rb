@@ -20,12 +20,17 @@ module EInvoiceAPI
       sig { returns(T.nilable(String)) }
       attr_accessor :error
 
+      # Stable code of the failure, set whenever `error` is set
+      sig { returns(T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)) }
+      attr_accessor :error_code
+
       # Certificate information for a Peppol endpoint.
       sig do
         params(
           status: String,
           details: T.nilable(T::Hash[Symbol, T.anything]),
-          error: T.nilable(String)
+          error: T.nilable(String),
+          error_code: T.nilable(EInvoiceAPI::LookupErrorCode::OrSymbol)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -34,7 +39,9 @@ module EInvoiceAPI
         # Details about the certificate including subject, issuer, validity dates, etc.
         details: nil,
         # Error message if certificate validation failed
-        error: nil
+        error: nil,
+        # Stable code of the failure, set whenever `error` is set
+        error_code: nil
       )
       end
 
@@ -43,7 +50,8 @@ module EInvoiceAPI
           {
             status: String,
             details: T.nilable(T::Hash[Symbol, T.anything]),
-            error: T.nilable(String)
+            error: T.nilable(String),
+            error_code: T.nilable(EInvoiceAPI::LookupErrorCode::TaggedSymbol)
           }
         )
       end

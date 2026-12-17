@@ -112,7 +112,13 @@ module EInvoiceAPI
         #   @return [String, nil]
         optional :error, String, nil?: true
 
-        # @!method initialize(entities:, query_time_ms:, status:, error: nil)
+        # @!attribute error_code
+        #   Stable code of the failure, set whenever `error` is set
+        #
+        #   @return [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil]
+        optional :error_code, enum: -> { EInvoiceAPI::LookupErrorCode }, api_name: :errorCode, nil?: true
+
+        # @!method initialize(entities:, query_time_ms:, status:, error: nil, error_code: nil)
         #   Business card information for the Peppol participant
         #
         #   @param entities [Array<EInvoiceAPI::Models::LookupRetrieveResponse::BusinessCard::Entity>] List of business entities associated with the Peppol ID
@@ -122,6 +128,8 @@ module EInvoiceAPI
         #   @param status [String] Status of the business card lookup: 'success', 'error', or 'pending'
         #
         #   @param error [String, nil] Error message if business card lookup failed
+        #
+        #   @param error_code [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil] Stable code of the failure, set whenever `error` is set
 
         class Entity < EInvoiceAPI::Internal::Type::BaseModel
           # @!attribute additional_information
@@ -192,6 +200,12 @@ module EInvoiceAPI
         #   @return [String, nil]
         optional :error, String, nil?: true
 
+        # @!attribute error_code
+        #   Stable code of the failure, set whenever `error` is set
+        #
+        #   @return [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil]
+        optional :error_code, enum: -> { EInvoiceAPI::LookupErrorCode }, api_name: :errorCode, nil?: true
+
         # @!attribute lookup_method
         #   DNS lookup method used: 'naptr' (new spec) or 'busdox' (legacy)
         #
@@ -204,7 +218,7 @@ module EInvoiceAPI
         #   @return [String, nil]
         optional :smp_hostname, String, api_name: :smpHostname, nil?: true
 
-        # @!method initialize(dns_records:, sml_hostname:, status:, error: nil, lookup_method: nil, smp_hostname: nil)
+        # @!method initialize(dns_records:, sml_hostname:, status:, error: nil, error_code: nil, lookup_method: nil, smp_hostname: nil)
         #   Information about the DNS lookup performed
         #
         #   @param dns_records [Array<EInvoiceAPI::Models::LookupRetrieveResponse::DNSInfo::DNSRecord>] List of DNS records found for the Peppol participant
@@ -214,6 +228,8 @@ module EInvoiceAPI
         #   @param status [String] Status of the DNS lookup: 'success', 'error', or 'pending'
         #
         #   @param error [String, nil] Error message if the DNS lookup failed
+        #
+        #   @param error_code [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil] Stable code of the failure, set whenever `error` is set
         #
         #   @param lookup_method [String, nil] DNS lookup method used: 'naptr' (new spec) or 'busdox' (legacy)
         #
@@ -306,7 +322,13 @@ module EInvoiceAPI
         #   @return [String, nil]
         optional :error, String, nil?: true
 
-        # @!method initialize(endpoints:, query_time_ms:, status:, error: nil)
+        # @!attribute error_code
+        #   Stable code of the failure, set whenever `error` is set
+        #
+        #   @return [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil]
+        optional :error_code, enum: -> { EInvoiceAPI::LookupErrorCode }, api_name: :errorCode, nil?: true
+
+        # @!method initialize(endpoints:, query_time_ms:, status:, error: nil, error_code: nil)
         #   Service metadata information for the Peppol participant
         #
         #   @param endpoints [Array<EInvoiceAPI::Models::LookupRetrieveResponse::ServiceMetadata::Endpoint>] List of endpoints found for the Peppol participant
@@ -316,6 +338,8 @@ module EInvoiceAPI
         #   @param status [String] Status of the service metadata lookup: 'success', 'error', or 'pending'
         #
         #   @param error [String, nil] Error message if service metadata lookup failed
+        #
+        #   @param error_code [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil] Stable code of the failure, set whenever `error` is set
 
         class Endpoint < EInvoiceAPI::Internal::Type::BaseModel
           # @!attribute document_types
@@ -344,6 +368,12 @@ module EInvoiceAPI
           #   @return [String, nil]
           optional :error, String, nil?: true
 
+          # @!attribute error_code
+          #   Stable code of the failure, set whenever `error` is set
+          #
+          #   @return [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil]
+          optional :error_code, enum: -> { EInvoiceAPI::LookupErrorCode }, api_name: :errorCode, nil?: true
+
           # @!attribute processes
           #   List of processes supported by this endpoint
           #
@@ -352,7 +382,7 @@ module EInvoiceAPI
                    -> { EInvoiceAPI::Internal::Type::ArrayOf[EInvoiceAPI::Models::LookupRetrieveResponse::ServiceMetadata::Endpoint::Process] },
                    nil?: true
 
-          # @!method initialize(document_types:, status:, url:, error: nil, processes: nil)
+          # @!method initialize(document_types:, status:, url:, error: nil, error_code: nil, processes: nil)
           #   Information about a Peppol participant's endpoint.
           #
           #   @param document_types [Array<EInvoiceAPI::Models::LookupRetrieveResponse::ServiceMetadata::Endpoint::DocumentType>] List of document types supported by this endpoint
@@ -362,6 +392,8 @@ module EInvoiceAPI
           #   @param url [String] URL of the endpoint
           #
           #   @param error [String, nil] Error message if endpoint lookup failed
+          #
+          #   @param error_code [Symbol, EInvoiceAPI::Models::LookupErrorCode, nil] Stable code of the failure, set whenever `error` is set
           #
           #   @param processes [Array<EInvoiceAPI::Models::LookupRetrieveResponse::ServiceMetadata::Endpoint::Process>, nil] List of processes supported by this endpoint
 

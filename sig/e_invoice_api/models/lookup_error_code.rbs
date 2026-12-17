@@ -1,0 +1,34 @@
+module EInvoiceAPI
+  module Models
+    type lookup_error_code =
+      :dns_not_found
+      | :dns_error
+      | :timeout
+      | :connect_error
+      | :tls_error
+      | :blocked_destination
+      | :http_error
+      | :parse_error
+      | :smp_error
+      | :certificate_error
+      | :internal_error
+
+    module LookupErrorCode
+      extend EInvoiceAPI::Internal::Type::Enum
+
+      DNS_NOT_FOUND: :dns_not_found
+      DNS_ERROR: :dns_error
+      TIMEOUT: :timeout
+      CONNECT_ERROR: :connect_error
+      TLS_ERROR: :tls_error
+      BLOCKED_DESTINATION: :blocked_destination
+      HTTP_ERROR: :http_error
+      PARSE_ERROR: :parse_error
+      SMP_ERROR: :smp_error
+      CERTIFICATE_ERROR: :certificate_error
+      INTERNAL_ERROR: :internal_error
+
+      def self?.values: -> ::Array[EInvoiceAPI::Models::lookup_error_code]
+    end
+  end
+end

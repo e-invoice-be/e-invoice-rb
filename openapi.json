@@ -3673,6 +3673,24 @@
               }
             }
           },
+          "429": {
+            "description": "Too Many Requests: rate limit exceeded for this API key",
+            "headers": {
+              "Retry-After": {
+                "description": "Number of seconds until the rate limit resets",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error: Unexpected server error",
             "content": {
@@ -4428,7 +4446,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -4442,7 +4460,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -4456,7 +4474,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -4470,7 +4488,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -4484,7 +4502,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -4621,6 +4639,20 @@
             "description": "Error message if certificate validation failed",
             "examples": [
               "Certificate expired"
+            ]
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable code of the failure, set whenever `error` is set",
+            "examples": [
+              "timeout"
             ]
           }
         },
@@ -5205,7 +5237,21 @@
             "title": "Error",
             "description": "Error message if the DNS lookup failed",
             "examples": [
-              "DNS lookup failed: no such domain"
+              "Participant not found in the SML"
+            ]
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable code of the failure, set whenever `error` is set",
+            "examples": [
+              "timeout"
             ]
           },
           "lookupMethod": {
@@ -7791,6 +7837,20 @@
             "examples": [
               "Connection timeout"
             ]
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable code of the failure, set whenever `error` is set",
+            "examples": [
+              "timeout"
+            ]
           }
         },
         "type": "object",
@@ -8742,6 +8802,24 @@
         "type": "object",
         "title": "LineItemCreate"
       },
+      "LookupErrorCode": {
+        "type": "string",
+        "enum": [
+          "dns_not_found",
+          "dns_error",
+          "timeout",
+          "connect_error",
+          "tls_error",
+          "blocked_destination",
+          "http_error",
+          "parse_error",
+          "smp_error",
+          "certificate_error",
+          "internal_error"
+        ],
+        "title": "LookupErrorCode",
+        "description": "Why one part of a Peppol id lookup failed.\n\nA lookup response carries only this code and a fixed message, never the\ntext of an exception nor an SMP's response body: the lookup endpoints need\nno API key, and that text names hosts and addresses (#703)."
+      },
       "PaginatedResponse_DocumentResponse_": {
         "properties": {
           "items": {
@@ -9524,6 +9602,20 @@
             "description": "Error message if service metadata lookup failed",
             "examples": [
               "Service unavailable"
+            ]
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable code of the failure, set whenever `error` is set",
+            "examples": [
+              "timeout"
             ]
           }
         },
@@ -12615,6 +12707,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
@@ -12927,6 +13026,20 @@
             "description": "Error message if business card lookup failed",
             "examples": [
               "Business card not found"
+            ]
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable code of the failure, set whenever `error` is set",
+            "examples": [
+              "timeout"
             ]
           }
         },

@@ -1,7 +1,12 @@
 module EInvoiceAPI
   module Models
     type certificate =
-      { status: String, details: ::Hash[Symbol, top]?, error: String? }
+      {
+        status: String,
+        details: ::Hash[Symbol, top]?,
+        error: String?,
+        error_code: EInvoiceAPI::Models::lookup_error_code?
+      }
 
     class Certificate < EInvoiceAPI::Internal::Type::BaseModel
       attr_accessor status: String
@@ -10,16 +15,20 @@ module EInvoiceAPI
 
       attr_accessor error: String?
 
+      attr_accessor error_code: EInvoiceAPI::Models::lookup_error_code?
+
       def initialize: (
         status: String,
         ?details: ::Hash[Symbol, top]?,
-        ?error: String?
+        ?error: String?,
+        ?error_code: EInvoiceAPI::Models::lookup_error_code?
       ) -> void
 
       def to_hash: -> {
         status: String,
         details: ::Hash[Symbol, top]?,
-        error: String?
+        error: String?,
+        error_code: EInvoiceAPI::Models::lookup_error_code?
       }
     end
   end
