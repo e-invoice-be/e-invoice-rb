@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.36.1 (2026-12-29)
+
+Full Changelog: [v0.36.0...v0.36.1](https://github.com/e-invoice-be/e-invoice-rb/compare/v0.36.0...v0.36.1)
+
+### Bug Fixes
+
+* **api:** send `Time` query params as ISO 8601 (`2026-01-02T03:04:05Z`), the format the API spec requires, instead of `2026-01-02 03:04:05 UTC`. This affects `date_from` and `date_to` on `inbox.list`, `outbox.list_received_documents` and `drafts.list`, and `received_from` and `received_to` on `mailbox.list` ([#105](https://github.com/e-invoice-be/e-invoice-rb/issues/105)) ([0ce9d4d](https://github.com/e-invoice-be/e-invoice-rb/commit/0ce9d4d9c5c52b89b5c29bfa359dc36bf86e776f))
+* **api:** leave out query params that are explicitly `nil`, instead of sending an empty value such as `date_from=` ([#105](https://github.com/e-invoice-be/e-invoice-rb/issues/105)) ([0ce9d4d](https://github.com/e-invoice-be/e-invoice-rb/commit/0ce9d4d9c5c52b89b5c29bfa359dc36bf86e776f))
+
 ## 0.36.0 (2026-12-17)
 
 Full Changelog: [v0.35.1...v0.36.0](https://github.com/e-invoice-be/e-invoice-rb/compare/v0.35.1...v0.36.0)
