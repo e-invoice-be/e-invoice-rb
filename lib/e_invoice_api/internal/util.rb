@@ -487,7 +487,11 @@ module EInvoiceAPI
               write_query_param_element!(collection, "#{key}[#{name}]", value)
             end
           in Array
-            collection[key] = element.map(&:to_s).join(",")
+            collection[key] = element.map { _1.is_a?(Time) ? _1.iso8601 : _1.to_s }.join(",")
+          in Time
+            collection[key] = element.iso8601
+          in nil
+            # Leave the parameter out: an empty value isn't a valid null.
           else
             collection[key] = element.to_s
           end

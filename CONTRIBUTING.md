@@ -104,8 +104,15 @@ To check whether the copy is out of date, run the **OpenAPI spec drift** workflo
 opens an issue with the diff, or updates the open one; the run itself doesn't fail.
 
 Coverage of `lib/` is measured with [SimpleCov](https://github.com/simplecov-ruby/simplecov) and written to
-`coverage/index.html`. A full run fails if line or branch coverage falls below the floors in `.simplecov`. Use
-`TEST=path/to/file_test.rb` to run a single file (no minimum), or `COVERAGE=0` to skip measurement.
+`coverage/index.html` when `COVERAGE=1` is set. This needs Ruby 3.3 or later, because the SimpleCov versions without
+known vulnerabilities do. CI measures it on Ruby 3.4. A full run fails if line or branch coverage falls below the
+floors in `.simplecov`; with `TEST=path/to/file_test.rb`, which runs a single file, there is no minimum.
+
+```bash
+$ export COVERAGE=1
+$ bundle install # adds simplecov to Gemfile.lock; don't commit that change
+$ ./scripts/test
+```
 
 ## Linting and formatting
 

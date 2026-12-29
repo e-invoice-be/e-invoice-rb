@@ -2,7 +2,7 @@
 
 # Coverage configuration, auto-loaded by `require "simplecov"` (see
 # test/e_invoice_api/test_helper.rb, which calls `SimpleCov.start`).
-# Set `COVERAGE=0` to skip measurement entirely.
+# Only used with `COVERAGE=1`, which needs Ruby 3.3+.
 SimpleCov.configure do
   enable_coverage(:branch)
 
