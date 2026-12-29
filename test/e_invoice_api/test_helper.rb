@@ -7,8 +7,8 @@
 # - Setting up testing dependencies
 
 # Coverage must start before any of lib/ is loaded. Configuration lives in
-# `.simplecov`; set `COVERAGE=0` to skip measurement entirely.
-unless ENV["COVERAGE"] == "0"
+# `.simplecov`; set `COVERAGE=1` (Ruby 3.3+) to measure it.
+if ENV["COVERAGE"] == "1"
   require "simplecov"
   SimpleCov.start
 end

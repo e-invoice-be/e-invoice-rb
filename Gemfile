@@ -23,7 +23,9 @@ group :development, :test do
   gem "minitest-hooks"
   gem "minitest-proveit"
   gem "minitest-rg"
-  gem "simplecov"
+  # Opt-in, and kept out of Gemfile.lock: the versions without known
+  # vulnerabilities need Ruby 3.3+, and this repository supports 3.2.
+  gem "simplecov", "~> 1.3", ">= 1.3.3" if ENV["COVERAGE"] == "1"
   gem "webmock"
 end
 
