@@ -166,6 +166,29 @@ class EInvoiceAPI::Test::UtilUriHandlingTest < Minitest::Test
   end
 end
 
+class EInvoiceAPI::Test::UtilQueryEncodingTest < Minitest::Test
+  def test_encode_query_params
+    utc = Time.utc(2026, 1, 2, 3, 4, 5)
+    offset = Time.new(2026, 1, 2, 3, 4, 5, "+01:00")
+
+    cases = {
+      {a: utc} => {"a" => "2026-01-02T03:04:05Z"},
+      {a: offset} => {"a" => "2026-01-02T03:04:05+01:00"},
+      {a: [utc, offset]} => {"a" => "2026-01-02T03:04:05Z,2026-01-02T03:04:05+01:00"},
+      {a: {b: utc}} => {"a[b]" => "2026-01-02T03:04:05Z"},
+      {a: nil, b: {c: nil}, d: 1} => {"d" => "1"},
+      {a: Date.new(2026, 1, 2)} => {"a" => "2026-01-02"},
+      {a: "2026-01-02T03:04:05Z"} => {"a" => "2026-01-02T03:04:05Z"},
+      {a: 1, b: true, c: [1, :two]} => {"a" => "1", "b" => "true", "c" => "1,two"}
+    }
+
+    cases.each do |params, expected|
+      actual = EInvoiceAPI::Internal::Util.encode_query_params(params)
+      assert_equal(expected, actual.transform_keys(&:to_s))
+    end
+  end
+end
+
 class EInvoiceAPI::Test::RegexMatchTest < Minitest::Test
   def test_json_content
     cases = {

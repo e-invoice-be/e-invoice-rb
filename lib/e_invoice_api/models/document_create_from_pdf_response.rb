@@ -450,7 +450,7 @@ module EInvoiceAPI
       #
       #   @param invoice_id [String, nil] The unique invoice identifier/number
       #
-      #   @param invoice_total [String, nil] The total amount of the invoice including tax (invoice*total = subtotal + total*
+      #   @param invoice_total [String, nil] The total amount of the invoice including tax (invoice_total = subtotal + total_tax
       #
       #   @param items [Array<EInvoiceAPI::Models::DocumentCreateFromPdfResponse::Item>] Line items (may be empty for failed conversions)
       #

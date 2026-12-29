@@ -435,7 +435,7 @@ module EInvoiceAPI
       #
       #   @param invoice_id [String, nil] The unique invoice identifier/number
       #
-      #   @param invoice_total [Float, String, nil] The total amount of the invoice including tax (invoice*total = subtotal + total*
+      #   @param invoice_total [Float, String, nil] The total amount of the invoice including tax (invoice_total = subtotal + total_tax
       #
       #   @param items [Array<EInvoiceAPI::Models::DocumentCreate::Item>] At least one line item is required
       #
